@@ -1,14 +1,18 @@
-public class factorial{
-
+public class Palindrome {
     public static void main(String[] args) {
-
-        int num = 5;
-        long factorial = 1;
-        for(int i = 1; i <= num; ++i)
-        {
-           
-            factorial *= i;
+        if (args.length == 0) {
+            System.out.println("Please provide a word to check!");
+            return;
         }
-        System.out.printf("Factorial of %d = %d", num, factorial);
+        String word = args[0];  // Take word from argument
+        if (isPalindrome(word)) {
+            System.out.println(word + " is a palindrome!");
+        } else {
+            System.out.println(word + " is NOT a palindrome!");
+        }
+    }
+    public static boolean isPalindrome(String str) {
+        String reversed = new StringBuilder(str).reverse().toString();
+        return str.equalsIgnoreCase(reversed);
     }
 }
